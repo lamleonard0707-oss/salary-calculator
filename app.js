@@ -148,7 +148,10 @@ ${text}`;
 
 function parseWhatsAppMessages(text) {
     const results = [];
-    const raw = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+    const raw = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n')
+        .replace(/(\d)\s*[：∶]\s*(\d)/g, '$1:$2')   // 2026-12-01：全形冒號時間（18：30）→ 半形
+        .replace(/[－—–～〜]/g, '-')                    // 全形／長破折號
+        .replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)); // 全形數字
 
     // Strategy 0: WhatsApp 逐則訊息（[16/7 00:53] 阿邊個: 姓名：X / 地點：Y / 時間：… / 日期：…）
     const wa = parseWhatsAppBlocks(raw);
